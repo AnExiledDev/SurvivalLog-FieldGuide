@@ -85,7 +85,7 @@ internal sealed class OfflineCopy
             }
             catch (Exception ex)
             {
-                Set(new OfflineState.Failed(ex.Message, hadCopy));
+                Set(new OfflineState.Failed(ex.Message, HasSite()));
                 _log("offline download failed: " + ex);
             }
             finally
@@ -99,7 +99,7 @@ internal sealed class OfflineCopy
     {
         try
         {
-            if (File.Exists(VersionFile) && File.Exists(Path.Combine(SiteFolder, "index.html"))) return new OfflineState.Ready(File.ReadAllText(VersionFile).Trim(), 0);
+            if (File.Exists(VersionFile) && HasSite()) return new OfflineState.Ready(File.ReadAllText(VersionFile).Trim(), 0);
         }
         catch (Exception ex)
         {
@@ -108,6 +108,9 @@ internal sealed class OfflineCopy
 
         return new OfflineState.Missing(0);
     }
+
+    /// <summary>Whether there is a copy the window can read. Checked on disk, so a failed download never claims a copy it lost.</summary>
+    private bool HasSite() => File.Exists(Path.Combine(SiteFolder, "index.html"));
 
     private void Set(OfflineState state)
     {
@@ -137,10 +140,7 @@ internal sealed class OfflineCopy
         ZipFile.ExtractToDirectory(zip, fresh);
         File.Delete(zip);
         DeleteFolder(old);
-
-        if (Directory.Exists(SiteFolder)) Directory.Move(SiteFolder, old);
-
-        Directory.Move(fresh, SiteFolder);
+        SiteSwap.Replace(SiteFolder, fresh, old);
         File.WriteAllText(VersionFile, info.Version);
         TryDeleteFolder(old);
 

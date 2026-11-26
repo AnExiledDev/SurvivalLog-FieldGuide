@@ -12,6 +12,8 @@ internal sealed class GuideSettings
     private readonly ConfigEntry<SiteSource> _source;
     private readonly ConfigEntry<string> _window;
     private readonly ConfigEntry<int> _textSize;
+    private KeyCode? _namedKey;
+    private string _hotkeyName = "";
 
     public GuideSettings(ConfigFile config)
     {
@@ -33,12 +35,27 @@ internal sealed class GuideSettings
 
     public KeyCode Hotkey => _hotkey.Value;
 
-    /// <summary>The key as the window's tip names it.</summary>
-    public string HotkeyName => Core.Hotkey.Name(_hotkey.Value.ToString());
+    /// <summary>The key as the window's tip names it. It is read four times a second, so it is named again only when the setting changes.</summary>
+    public string HotkeyName
+    {
+        get
+        {
+            var key = _hotkey.Value;
+
+            if (key != _namedKey)
+            {
+                _hotkeyName = Core.Hotkey.Name(key.ToString());
+                _namedKey = key;
+            }
+
+            return _hotkeyName;
+        }
+    }
 
     public SiteSource Source => _source.Value;
 
-    public WindowLayout Layout => WindowLayout.Parse(_window.Value);
+    /// <summary>The window's place as the config holds it, so a check can compare it without parsing it.</summary>
+    public string LayoutText => _window.Value;
 
     public int TextSize => Core.TextSize.Clamp(_textSize.Value);
 

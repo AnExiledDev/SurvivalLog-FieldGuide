@@ -316,3 +316,46 @@ public class CodexPagesTests
         Assert.Equal("{\"1\":{\"300\":4100},\"6\":{\"7\":5200}}", json);
     }
 }
+
+public class ViewCallTests
+{
+    private static readonly ViewInputs Start = new(GuideView.OnlineBase, false, "0.6,0.08,0.36,0.8", TextSize.Default, new OfflineState.Missing(0), "F1");
+
+    /// <summary>The view is checked four times a second. It is built only when something it shows changed.</summary>
+    [Fact]
+    public void The_setup_call_is_built_again_only_when_something_it_shows_changes()
+    {
+        var view = new ViewCall();
+        var first = view.For(Start);
+
+        Assert.Equal(Built(Start), first);
+        Assert.Same(first, view.For(Start with { State = new OfflineState.Missing(0) }));
+    }
+
+    [Fact]
+    public void A_change_to_anything_the_window_shows_reaches_the_page()
+    {
+        var changes = new[]
+        {
+            Start with { SiteBase = "http://127.0.0.1:5123" },
+            Start with { IsChinese = true },
+            Start with { Window = "0.1,0.1,0.5,0.5" },
+            Start with { TextSize = TextSize.Default + 20 },
+            Start with { State = new OfflineState.Ready("v2", 0) },
+            Start with { Hotkey = "F2" },
+        };
+
+        foreach (var changed in changes)
+        {
+            var view = new ViewCall();
+
+            view.For(Start);
+
+            Assert.NotEqual(Built(Start), Built(changed));
+            Assert.Equal(Built(changed), view.For(changed));
+        }
+    }
+
+    private static string Built(ViewInputs inputs) =>
+        "setup(" + GuideView.Json(inputs.SiteBase, inputs.IsChinese, WindowLayout.Parse(inputs.Window), inputs.TextSize, inputs.State, inputs.Hotkey) + ")";
+}

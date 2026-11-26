@@ -1,8 +1,13 @@
 # Changelog
 
+## 0.3.5
+
+- Fixed: if updating the offline copy failed near the end, you lost the copy you already had, and the window showed no pages. Now the old copy stays in use.
+- The Field Guide does a little less work while you play.
+- Made for Survival Log 1.1.21671.
+
 ## 0.3.4
 
-- Fixed: typing the lookup key in the game's item search also opened a lookup. The key now waits while you type in the game's text boxes.
 - Made for Survival Log 1.1.21671.
 
 ## 0.3.3

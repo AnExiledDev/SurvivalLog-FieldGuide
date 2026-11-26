@@ -13,7 +13,7 @@ namespace FieldGuide.Adapters;
 /// </summary>
 internal sealed class GuideSession
 {
-    private const float ViewCheckSeconds = 0.25f;
+    private const double ViewCheckSeconds = 0.25;
     private const string DiagPrefix = PageCommand.Prefix + "diag|";
     private const string HotkeyHolder = "FieldGuide.window";
 
@@ -25,15 +25,16 @@ internal sealed class GuideSession
     private readonly Action<string> _log;
     private readonly ClickArea _area = new();
     private readonly WebKeyboard _keyboard = new();
+    private readonly ViewCall _view = new();
     private readonly CodexItems _codex;
     private bool _hasSentCodex;
     private string? _sentView;
-    private float _nextViewCheckAt;
-    private float _dragHeardAt = float.NegativeInfinity;
+    private double _nextViewCheckAt;
+    private double _dragHeardAt = double.NegativeInfinity;
     private bool _isPhoneOpen;
     private bool _isHoldingKeyboard;
     private readonly Func<bool> _isHotkeyDown;
-    private static readonly Func<bool> IsTyping = () => Typing.IsActive || GameKeys.IsGameTyping;
+    private static readonly Func<bool> IsTyping = () => Typing.IsActive;
 
     public GuideSession(WebPage page, PageMailbox mailbox, OfflineCopy offline, LocalServer server, GuideSettings settings, Action<string> log)
     {
@@ -49,7 +50,7 @@ internal sealed class GuideSession
 
     public void Update()
     {
-        var now = Time.realtimeSinceStartup;
+        var now = ExiledToolkit.Kit.Clock.Now;
         var isDragging = now - _dragHeardAt <= ClickArea.StaleSeconds;
 
         _page.KeepInstalled(now);
@@ -65,7 +66,7 @@ internal sealed class GuideSession
         SendViewIfChanged(now);
     }
 
-    private void Handle(PageCommand command, float now)
+    private void Handle(PageCommand command, double now)
     {
         switch (command)
         {
@@ -85,7 +86,7 @@ internal sealed class GuideSession
                 break;
             case PageCommand.Shown shown:
                 _area.Heard(shown.Area, now);
-                _dragHeardAt = float.NegativeInfinity;
+                _dragHeardAt = double.NegativeInfinity;
                 _offline.CheckSite();
                 break;
             case PageCommand.Dragging:
@@ -93,7 +94,7 @@ internal sealed class GuideSession
                 break;
             case PageCommand.Hidden:
                 _area.Forget();
-                _dragHeardAt = float.NegativeInfinity;
+                _dragHeardAt = double.NegativeInfinity;
                 break;
             case PageCommand.Moved moved:
                 _settings.SaveLayout(moved.Layout);
@@ -133,18 +134,18 @@ internal sealed class GuideSession
         else HotkeyGate.Release(HotkeyHolder);
     }
 
-    private void SendViewIfChanged(float now)
+    private void SendViewIfChanged(double now)
     {
         if (now < _nextViewCheckAt) return;
 
         _nextViewCheckAt = now + ViewCheckSeconds;
         SendCodexIfDue();
 
-        var isChinese = GameLanguage.IsChinese();
-        var view = GuideView.Json(SiteBase(), isChinese, _settings.Layout, _settings.TextSize, _offline.State, _settings.HotkeyName);
+        var state = _offline.State;
+        var call = _view.For(new ViewInputs(SiteBase(state), GameLanguage.IsChinese(), _settings.LayoutText, _settings.TextSize, state, _settings.HotkeyName));
 
-        if (view == _sentView) return;
-        if (_page.Call($"setup({view})")) _sentView = view;
+        if (call == _sentView) return;
+        if (_page.Call(call)) _sentView = call;
     }
 
     /// <summary>Once per page script, as soon as the game has loaded its tables.</summary>
@@ -157,13 +158,12 @@ internal sealed class GuideSession
         if (json != null && _page.Call($"codexItems({json})")) _hasSentCodex = true;
     }
 
-    private string? SiteBase()
+    private string? SiteBase(OfflineState state)
     {
         var source = _settings.Source;
-        var hasCopy = _offline.State.HasCopy;
 
-        if (hasCopy && source != SiteSource.Online) _server.Start();
+        if (state.HasCopy && source != SiteSource.Online) _server.Start();
 
-        return Offline.BaseFor(source, hasCopy ? _server.Base : null, GuideView.OnlineBase);
+        return Offline.BaseFor(source, state.HasCopy ? _server.Base : null, GuideView.OnlineBase);
     }
 }
