@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.4
+
+- Fixed: typing the lookup key in the game's item search also opened a lookup. The key now waits while you type in the game's text boxes.
+- Made for Survival Log 1.1.21671.
+
 ## 0.3.3
 
 - The Mods screen no longer says you need to restart after changing a setting. Every setting already applied right away.

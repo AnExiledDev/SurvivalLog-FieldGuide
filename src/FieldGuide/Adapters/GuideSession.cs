@@ -33,7 +33,7 @@ internal sealed class GuideSession
     private bool _isPhoneOpen;
     private bool _isHoldingKeyboard;
     private readonly Func<bool> _isHotkeyDown;
-    private static readonly Func<bool> IsTyping = () => Typing.IsActive;
+    private static readonly Func<bool> IsTyping = () => Typing.IsActive || GameKeys.IsGameTyping;
 
     public GuideSession(WebPage page, PageMailbox mailbox, OfflineCopy offline, LocalServer server, GuideSettings settings, Action<string> log)
     {
