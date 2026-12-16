@@ -708,16 +708,25 @@
 
   // ===== The Survival Codex =====
 
-  // The Codex's tabs: Food, Dish, Plant, Prey, Craft, Furniture, Decor. Food and Prey entries are items and Furniture
-  // entries furniture; the others are named by a recipe, plant or style id, and the plugin sends the item behind each.
-  var CODEX_KINDS = ['item', null, null, 'item', null, 'furniture', null];
+  // The Codex's categories, each numbered here by its category minus 1: Food, Dish, Plant, Prey, Craft, Furniture,
+  // Decor, Feed, Bartend. Food, Prey and Feed entries are items and Furniture entries furniture; the others are named
+  // by a recipe, plant or style id, and the plugin sends the item behind each.
+  var CODEX_KINDS = ['item', null, null, 'item', null, 'furniture', null, 'item', null];
   var codexItems = {};
 
   function setCodexItems(maps) {
     codexItems = maps && typeof maps === 'object' ? maps : {};
   }
 
-  // The page for one Codex entry, or null when the site has none for it.
+  // The open tab's category minus 1, or -1 on a mod's tab. The Codex leaves out a tab with nothing in it, so the
+  // tab's place in the row does not say which category it shows.
+  function codexTab(state) {
+    var tab = state.tabs ? state.tabs[state.currentTab] : null;
+
+    return tab && !tab.isMod && tab.categoryId > 0 ? tab.categoryId - 1 : -1;
+  }
+
+  // The page for one Codex entry, or null when the site has none for it. tab is the entry's category minus 1.
   function codexPage(tab, sourceId) {
     var kind = CODEX_KINDS[tab];
 
@@ -761,7 +770,7 @@
       entry = state.filteredEntries ? state.filteredEntries[at] : null;
     }
 
-    return entry ? codexPage(state.state.currentTab, entry.sourceId) : null;
+    return entry ? codexPage(codexTab(state.state), entry.sourceId) : null;
   }
 
   function gridItemHit(doc) {

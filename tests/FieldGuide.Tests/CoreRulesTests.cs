@@ -311,9 +311,11 @@ public class CodexPagesTests
         {
             [CodexPages.Dish] = new Dictionary<int, int> { [300] = 4100, [301] = 0 },
             [CodexPages.Decor] = new Dictionary<int, int> { [7] = 5200 },
+            [CodexPages.Bartend] = new Dictionary<int, int> { [1] = 15602 },
         });
 
-        Assert.Equal("{\"1\":{\"300\":4100},\"6\":{\"7\":5200}}", json);
+        // The keys are the ones page.js reads: the category minus 1.
+        Assert.Equal("{\"1\":{\"300\":4100},\"6\":{\"7\":5200},\"8\":{\"1\":15602}}", json);
     }
 }
 

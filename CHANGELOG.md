@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.6
+
+- Made for Survival Log 1.2.24311.
+- Fixed: when the Survival Codex hides an empty tab, / could open the wrong page, or none.
+- / over an entry on the Codex's Mix Drinks tab opens the drink's page.
+
 ## 0.3.5
 
 - Fixed: if updating the offline copy failed near the end, you lost the copy you already had, and the window showed no pages. Now the old copy stays in use.

@@ -437,9 +437,15 @@ function vuePage(src, state) {
 }
 
 // The Survival Codex (Codex.html): a grid of .entry cells, one per element of filteredEntries, and the right-hand
-// panel for the selected entry.
-function codexPage(tab, entries, selectedEntry) {
-  var doc = vuePage('file:///game/WebUI/UI/Codex/Codex.html', { state: { currentTab: tab }, filteredEntries: entries, selectedEntry: selectedEntry || null });
+// panel for the selected entry. The game sends the tabs it shows, each with its category (1 Food to 9 Bartend) and
+// mod tabs with isMod; it leaves out a category with nothing in it, so currentTab is a place in that list. category is
+// the open tab's category, or 'mod'; shown is the list of tabs, every category in order unless a test says otherwise.
+function codexPage(category, entries, selectedEntry, shown) {
+  shown = shown || [1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+  var tabs = shown.map(function (c) { return c === 'mod' ? { categoryId: 0, isMod: true } : { categoryId: c, isMod: false }; });
+  var state = { tabs: tabs, currentTab: shown.indexOf(category) };
+  var doc = vuePage('file:///game/WebUI/UI/Codex/Codex.html', { state: state, filteredEntries: entries, selectedEntry: selectedEntry || null });
   var root = doc.getElementById('app').appendChild(new FakeElement('div', doc));
   var grid = root.appendChild(new FakeElement('div', doc));
   var right = root.appendChild(new FakeElement('div', doc));
