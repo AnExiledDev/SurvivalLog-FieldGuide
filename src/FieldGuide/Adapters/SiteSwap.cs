@@ -20,9 +20,35 @@ internal static class SiteSwap
         }
         catch
         {
-            if (hadSite) Directory.Move(old, site);
+            // If moving the old copy back fails too, it stays in the old folder and Recover brings it back later. The
+            // first error is the one worth showing, so a second one is not allowed to replace it.
+            if (hadSite)
+            {
+                try
+                {
+                    Directory.Move(old, site);
+                }
+                catch
+                {
+                }
+            }
 
             throw;
         }
     }
+
+    /// <summary>
+    /// Brings back a copy left in the old folder when a swap failed halfway and put nothing back. Called before that
+    /// folder is cleared and when the mod starts, so the player's copy is never deleted while the window has none.
+    /// </summary>
+    public static void Recover(string site, string old)
+    {
+        if (HasPages(site) || !HasPages(old)) return;
+
+        if (Directory.Exists(site)) Directory.Delete(site, true);
+
+        Directory.Move(old, site);
+    }
+
+    private static bool HasPages(string folder) => File.Exists(Path.Combine(folder, "index.html"));
 }

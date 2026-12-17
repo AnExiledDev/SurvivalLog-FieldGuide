@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.7
+
+- Made for Survival Log 1.2.24330.
+- Fixed: if an update of the offline copy failed in a rare way, your old copy was left aside, and the next download deleted it. Now it comes back.
+- The tip on the Field Guide button says / works on Codex entries too.
+
 ## 0.3.6
 
 - Made for Survival Log 1.2.24311.

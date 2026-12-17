@@ -51,6 +51,44 @@ public sealed class SiteSwapTests : IDisposable
         Assert.False(Directory.Exists(Old));
     }
 
+    /// <summary>
+    /// When putting the old copy back also failed, it was left in the old folder, and the next download deleted it. The
+    /// player lost a copy that was still on disk.
+    /// </summary>
+    [Fact]
+    public void A_copy_left_in_the_old_folder_comes_back()
+    {
+        Page(Old, "old");
+
+        SiteSwap.Recover(Site, Old);
+
+        Assert.Equal("old", Read(Site));
+        Assert.False(Directory.Exists(Old));
+    }
+
+    [Fact]
+    public void A_copy_left_in_the_old_folder_replaces_a_site_folder_with_no_pages()
+    {
+        Directory.CreateDirectory(Site);
+        Page(Old, "old");
+
+        SiteSwap.Recover(Site, Old);
+
+        Assert.Equal("old", Read(Site));
+    }
+
+    [Fact]
+    public void The_copy_in_use_is_never_replaced_by_the_old_folder()
+    {
+        Page(Site, "current");
+        Page(Old, "old");
+
+        SiteSwap.Recover(Site, Old);
+
+        Assert.Equal("current", Read(Site));
+        Assert.Equal("old", Read(Old));
+    }
+
     private static void Page(string folder, string text)
     {
         Directory.CreateDirectory(folder);

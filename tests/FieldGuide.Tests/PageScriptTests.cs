@@ -58,7 +58,7 @@ public class PageScriptTests
         page.Run("openHud()");
         page.Poll();
 
-        Assert.Equal("The Survival Log Database. Hover an item or a map location and press / to look it up", page.Text("hudButton().querySelector('.entry-tip-body').textContent"));
+        Assert.Equal("The Survival Log Database. Hover an item, a map location or a Codex entry and press / to look it up", page.Text("hudButton().querySelector('.entry-tip-body').textContent"));
     }
 
     [Fact]

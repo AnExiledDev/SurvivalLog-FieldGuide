@@ -30,8 +30,8 @@ Works in English and Chinese.
 
 [h2]What it touches[/h2]
 [list]
-[*][b]Internet:[/b] until you download the offline copy, pages load from sldb.core-directive.com. When you open the window, it asks that site whether a newer offline copy is out. The download only starts when you click it.[/*]
-[*][b]Files:[/b] the offline copy goes in BepInEx\FieldGuide, inside the game folder.[/*]
+[*][b]Internet:[/b] pages load from sldb.core-directive.com until you download the offline copy, or always if you set Source to Online. When you open the window, it asks that site whether a newer offline copy is out. The download only starts when you click it.[/*]
+[*][b]Files:[/b] the offline copy goes in BepInEx\FieldGuide, and its log is BepInEx\field-guide.log. Both are inside the game folder.[/*]
 [*][b]Local server:[/b] it serves the offline copy to the game's window on 127.0.0.1. Only your own PC can reach it.[/*]
 [/list]
 It adds nothing to your save and doesn't edit game files.
@@ -68,8 +68,8 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\field-guide.log.
 
 [h2]会用到什么[/h2]
 [list]
-[*][b]网络：[/b]下载离线版之前，页面从 sldb.core-directive.com 加载。打开窗口时，会向该网站询问是否有新的离线版。只有你点击后才会开始下载。[/*]
-[*][b]文件：[/b]离线版保存在游戏目录里的 BepInEx\FieldGuide。[/*]
+[*][b]网络：[/b]下载离线版之前，页面从 sldb.core-directive.com 加载。把 Source 设为 Online 时总是从网站加载。打开窗口时，会向该网站询问是否有新的离线版。只有你点击后才会开始下载。[/*]
+[*][b]文件：[/b]离线版保存在 BepInEx\FieldGuide，日志是 BepInEx\field-guide.log，都在游戏目录里。[/*]
 [*][b]本地服务：[/b]它在 127.0.0.1 上把离线版提供给游戏内的窗口。只有你自己的电脑能访问。[/*]
 [/list]
 不会往存档里添加任何内容，也不会修改游戏文件。

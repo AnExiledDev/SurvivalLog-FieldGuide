@@ -99,6 +99,15 @@ internal sealed class OfflineCopy
     {
         try
         {
+            SiteSwap.Recover(SiteFolder, Path.Combine(_folder, "site-old"));
+        }
+        catch (Exception ex)
+        {
+            _log("could not bring back the offline copy left by a failed update: " + ex.Message);
+        }
+
+        try
+        {
             if (File.Exists(VersionFile) && HasSite()) return new OfflineState.Ready(File.ReadAllText(VersionFile).Trim(), 0);
         }
         catch (Exception ex)
@@ -139,6 +148,7 @@ internal sealed class OfflineCopy
         DeleteFolder(fresh);
         ZipFile.ExtractToDirectory(zip, fresh);
         File.Delete(zip);
+        SiteSwap.Recover(SiteFolder, old);
         DeleteFolder(old);
         SiteSwap.Replace(SiteFolder, fresh, old);
         File.WriteAllText(VersionFile, info.Version);

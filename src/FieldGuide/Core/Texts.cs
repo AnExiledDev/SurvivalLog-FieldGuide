@@ -10,7 +10,7 @@ public static class Texts
     private static readonly Dictionary<string, (string En, string Zh)> Words = new()
     {
         ["title"] = ("Field Guide", "野外指南"),
-        ["tip"] = ("The Survival Log Database. Hover an item or a map location and press {0} to look it up", "生存日志数据库。悬停在物品或地图地点上按 {0} 即可查看"),
+        ["tip"] = ("The Survival Log Database. Hover an item, a map location or a Codex entry and press {0} to look it up", "生存日志数据库。悬停在物品、地图地点或图鉴条目上按 {0} 即可查看"),
         ["tipNoKey"] = ("The Survival Log Database", "生存日志数据库"),
         ["home"] = ("Home", "首页"),
         ["close"] = ("Close", "关闭"),

@@ -46,7 +46,7 @@
   // The plugin hands over the words in the game's language (Texts.cs) before its first call and whenever the language
   // changes; English stands in until then.
   var ENGLISH = {
-    title: 'Field Guide', tip: 'The Survival Log Database. Hover an item or a map location and press {0} to look it up',
+    title: 'Field Guide', tip: 'The Survival Log Database. Hover an item, a map location or a Codex entry and press {0} to look it up',
     tipNoKey: 'The Survival Log Database',
     home: 'Home', close: 'Close', back: 'Back', smaller: 'Smaller text', bigger: 'Larger text',
     minimize: 'Minimize', maximize: 'Maximize', restore: 'Restore', expand: 'Open in the large window',
