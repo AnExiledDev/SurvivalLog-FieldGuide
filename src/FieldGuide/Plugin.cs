@@ -15,11 +15,11 @@ namespace FieldGuide;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.fieldguide";
-    private const string Version = "0.3.7";
+    private const string Version = "0.3.8";
 
     /// <summary>Exiled's Toolkit: its shared helpers, page messages, UI size, live settings and typing check all come from it.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
-    private const string ToolkitVersion = ">=0.19.0";
+    private const string ToolkitVersion = ">=0.33.0";
 
     /// <summary>The name the page script hands its window to the Toolkit's UI size with.</summary>
     private const string UiSizeName = "FieldGuide";

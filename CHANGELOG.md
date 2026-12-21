@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.8
+
+- Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.33.0 or newer.
+- If you play with a community translation pack, the Field Guide window, its book button and the phone app show their words in your language.
+
 ## 0.3.7
 
 - Made for Survival Log 1.2.24330.
