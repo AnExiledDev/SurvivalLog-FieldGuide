@@ -1,5 +1,5 @@
 Name: Field Guide
-Summary: The Survival Log Database inside the game. Hover an item, a map location or a Codex entry and press / to open its page in a window you can drag anywhere and resize from any edge. A HUD button opens it too, and the phone gets a Field Guide app. Download the whole site once to read it offline. English or Chinese, following the game's language.
+Summary: The Survival Log Database inside the game. Hover an item, a map location or a Codex entry and press / to open its page in a window you can drag anywhere and resize from any edge. A HUD button opens it too, and the phone gets a Field Guide app. Download the whole site once to read it offline. Six languages.
 
 Description (BBCode):
 [center][img]https://sldb.core-directive.com/media/save/1-save-safe.png[/img][/center]
@@ -24,7 +24,7 @@ Stop alt-tabbing to look things up. Field Guide puts the [url=https://sldb.core-
 [*][b]/[/b]: open the page for what the pointer is over, or open and close the window over anything else. Change it in the config.[/*]
 [/list]
 
-Works in English and Chinese.
+Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
 
 [size=5]Known issues[/size]
 [list]
@@ -37,7 +37,7 @@ Works in English and Chinese.
 
 [size=5]Requirements[/size]
 [list]
-[*]Survival Log 1.2.24510. A game update can break it until the mod is updated.[/*]
+[*]Survival Log 1.2.24806. A game update can break it until the mod is updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]. Install it first.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.33.0 or newer. Field Guide does not load without it. It puts the phone app in the phone's dock with the game's apps, keeps the / key quiet while you type in a text box in any mod's window, and its UI size setting sizes what is in the window.[/*]
 [*]Optional: [url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]. With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.[/*]
@@ -87,7 +87,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-FieldGuid
 [*][b]/[/b]：打开指针所指之物的页面；未指向任何物品时打开或关闭窗口。可在配置中修改。[/*]
 [/list]
 
-支持英文和中文。
+支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
 
 [size=5]已知问题[/size]
 [list]
@@ -99,7 +99,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-FieldGuid
 
 [size=5]前置要求[/size]
 [list]
-[*]Survival Log 1.2.24510。游戏更新后，在模组更新前可能无法使用。[/*]
+[*]Survival Log 1.2.24806。游戏更新后，在模组更新前可能无法使用。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]，请先安装。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.33.0 或更新版本。没有它本模组不会加载。它把手机应用和游戏原本的应用一起放在手机底部的程序栏里；在任何模组窗口的输入框里打字时，它让 / 键不起作用；它的界面大小设置还能调整窗口里内容的大小。[/*]
 [*]可选：[url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]。装了它，可以在游戏里它的「模组」界面修改每项设置，并看到每项的说明，不用打开配置文件。[/*]

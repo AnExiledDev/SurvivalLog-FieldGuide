@@ -1,0 +1,144 @@
+{
+  "format": 1,
+  "language": "ja-JP",
+  "name": "日本語",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "FieldGuide.Texts.Words.title": {
+      "en": "Field Guide",
+      "zh": "野外指南",
+      "text": "Field Guide"
+    },
+    "FieldGuide.Texts.Words.tip": {
+      "en": "The Survival Log Database. Hover an item, a map location or a Codex entry and press {0} to look it up",
+      "zh": "生存日志数据库。悬停在物品、地图地点或图鉴条目上按 {0} 即可查看",
+      "text": "Survival Log Databaseです。アイテム、マップの場所、図鑑の項目にカーソルを合わせて{0}を押すと調べられます"
+    },
+    "FieldGuide.Texts.Words.tipNoKey": {
+      "en": "The Survival Log Database",
+      "zh": "生存日志数据库",
+      "text": "Survival Log Database"
+    },
+    "FieldGuide.Texts.Words.home": {
+      "en": "Home",
+      "zh": "首页",
+      "text": "家"
+    },
+    "FieldGuide.Texts.Words.close": {
+      "en": "Close",
+      "zh": "关闭",
+      "text": "閉じる"
+    },
+    "FieldGuide.Texts.Words.smaller": {
+      "en": "Smaller text",
+      "zh": "缩小文字",
+      "text": "文字を小さく"
+    },
+    "FieldGuide.Texts.Words.bigger": {
+      "en": "Larger text",
+      "zh": "放大文字",
+      "text": "文字を大きく"
+    },
+    "FieldGuide.Texts.Words.online": {
+      "en": "Online",
+      "zh": "在线",
+      "text": "オンライン"
+    },
+    "FieldGuide.Texts.Words.offline": {
+      "en": "Offline copy",
+      "zh": "离线版",
+      "text": "オフライン版"
+    },
+    "FieldGuide.Texts.Words.download": {
+      "en": "Download for offline ({0})",
+      "zh": "下载离线版（{0}）",
+      "text": "オフライン版をダウンロード（{0}）"
+    },
+    "FieldGuide.Texts.Words.downloadSize": {
+      "en": "Download for offline",
+      "zh": "下载离线版",
+      "text": "オフライン版をダウンロード"
+    },
+    "FieldGuide.Texts.Words.downloading": {
+      "en": "Downloading {0}%",
+      "zh": "下载中 {0}%",
+      "text": "ダウンロード中 {0}%"
+    },
+    "FieldGuide.Texts.Words.update": {
+      "en": "Update offline copy ({0})",
+      "zh": "更新离线版（{0}）",
+      "text": "オフライン版を更新（{0}）"
+    },
+    "FieldGuide.Texts.Words.failed": {
+      "en": "Download failed, try again",
+      "zh": "下载失败，点击重试",
+      "text": "ダウンロード失敗、再試行"
+    },
+    "FieldGuide.Texts.Words.needCopy": {
+      "en": "Source is set to Offline and there is no offline copy yet. Download it here, or set Source to Auto to read the site online.",
+      "zh": "来源设为 Offline，但还没有离线版。可在此下载，或把 Source 设为 Auto 在线浏览。",
+      "text": "SourceがOfflineになっていますが、オフライン版がまだありません。ここでダウンロードするか、SourceをAutoにしてサイトをオンラインで読んでください。"
+    },
+    "FieldGuide.Texts.Words.back": {
+      "en": "Back",
+      "zh": "返回",
+      "text": "戻る"
+    },
+    "FieldGuide.Texts.Words.minimize": {
+      "en": "Minimize",
+      "zh": "最小化",
+      "text": "最小化"
+    },
+    "FieldGuide.Texts.Words.maximize": {
+      "en": "Maximize",
+      "zh": "最大化",
+      "text": "最大化"
+    },
+    "FieldGuide.Texts.Words.restore": {
+      "en": "Restore",
+      "zh": "还原",
+      "text": "元に戻す"
+    },
+    "FieldGuide.Texts.Words.expand": {
+      "en": "Open in the large window",
+      "zh": "在大窗口中打开",
+      "text": "大きいウィンドウで開く"
+    },
+    "FieldGuide.about.Name": {
+      "en": "Field Guide",
+      "zh": "野外指南",
+      "text": "Field Guide"
+    },
+    "FieldGuide.about.Description": {
+      "en": "The Survival Log Database inside the game. A HUD button opens a window you can drag anywhere and resize from any edge. Hover an item, a map location or a Codex entry and press / to open its page. The phone gets a Field Guide app. The whole site can be downloaded once and read offline.",
+      "zh": "在游戏内查看生存日志数据库。HUD 按钮打开一个可随意拖动、可从任意边缘调整大小的窗口。悬停在物品、地图地点或图鉴条目上按 / 即可打开对应页面。手机上会多出「野外指南」应用。整个网站可一次下载，离线浏览。",
+      "text": "ゲーム内でSurvival Log Databaseを読めます。HUDのボタンでウィンドウが開き、好きな場所へドラッグしたり、どの端からでもサイズを変えたりできます。アイテム、マップの場所、図鑑の項目にカーソルを合わせて/を押すと、そのページが開きます。スマホにはField Guideアプリが追加されます。サイト全体を一度ダウンロードすれば、オフラインで読めます。"
+    },
+    "FieldGuide.config.Controls.Hotkey": {
+      "en": "Opens the Field Guide page for what the pointer is over: an item in the backpack, on a trader's shelf or in a workbench, a place on the map, or a Survival Codex entry. Over anything else it opens and closes the window. It does nothing while the pointer is over the window or while you type in a text box. Set it to None to use only the HUD button.",
+      "zh": "打开指针所指之物的野外指南页面：背包、交易货架或工作台里的物品，地图上的地点，或生存图鉴里的条目。指向其他地方时打开或关闭窗口。指针在窗口上或在输入框里打字时不起作用。设为 None 则只用 HUD 按钮。",
+      "text": "カーソルを合わせたもののField Guideのページを開きます。対象は、バッグ、商人の棚、作業台にあるアイテム、マップの場所、サバイバル図鑑の項目です。それ以外の場所では、ウィンドウを開閉します。カーソルがウィンドウの上にあるときや、テキスト欄に入力しているときは反応しません。HUDのボタンだけを使うなら、Noneにしてください。"
+    },
+    "FieldGuide.config.Interface.UiScale": {
+      "en": "How big Field Guide's windows, panels and messages are, in percent, from 75 to 200. Set it to 0 to use the UiScale setting from Exiled's Toolkit instead.",
+      "zh": "Field Guide 的窗口、面板和提示的大小（百分比），范围 75 到 200。设为 0 时改用 Exiled's Toolkit 的 UiScale 设置。",
+      "text": "Field Guideのウィンドウ、パネル、メッセージの大きさ（パーセント）です。75から200まで。0にするとExiled's ToolkitのUiScale設定を使います。"
+    },
+    "FieldGuide.config.Site.Source": {
+      "en": "Where pages come from. Auto uses the offline copy once it is downloaded and the website before that. Online always uses the website. Offline only uses the downloaded copy.",
+      "zh": "页面来源。Auto 在下载离线版后使用离线版，之前使用网站。Online 始终使用网站。Offline 只使用已下载的离线版。",
+      "text": "ページの読み込み元です。Autoは、オフライン版をダウンロードするまではウェブサイトを、ダウンロードした後はオフライン版を使います。Onlineは常にウェブサイトを使います。Offlineはダウンロードしたオフライン版だけを使います。"
+    },
+    "FieldGuide.config.Window.Layout": {
+      "en": "Where the window sits and its size, as fractions of the screen: left, top, width, height. Saved when you move or resize the window.",
+      "zh": "窗口的位置和大小，以屏幕比例表示：左、上、宽、高。移动或调整窗口大小时自动保存。",
+      "text": "ウィンドウの位置とサイズです。画面に対する割合で、左、上、幅、高さの順に表します。ウィンドウを動かすかサイズを変えると保存されます。"
+    },
+    "FieldGuide.config.Window.TextSize": {
+      "en": "How big the site's text is in the window, in percent. The A- and A+ buttons on the title bar change it and save it here.",
+      "zh": "窗口中网站文字的大小（百分比）。标题栏的 A- 和 A+ 按钮会调整并保存此值。",
+      "text": "ウィンドウに表示するサイトの文字の大きさ（パーセント）です。タイトルバーのA-とA+のボタンで変えると、ここに保存されます。"
+    }
+  }
+}

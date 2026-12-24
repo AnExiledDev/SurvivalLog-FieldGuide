@@ -1,0 +1,144 @@
+{
+  "format": 1,
+  "language": "ru-RU",
+  "name": "Русский",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "FieldGuide.Texts.Words.title": {
+      "en": "Field Guide",
+      "zh": "野外指南",
+      "text": "Field Guide"
+    },
+    "FieldGuide.Texts.Words.tip": {
+      "en": "The Survival Log Database. Hover an item, a map location or a Codex entry and press {0} to look it up",
+      "zh": "生存日志数据库。悬停在物品、地图地点或图鉴条目上按 {0} 即可查看",
+      "text": "Survival Log Database. Наведите курсор на предмет, место на карте или запись Кодекса и нажмите {0}, чтобы открыть справку"
+    },
+    "FieldGuide.Texts.Words.tipNoKey": {
+      "en": "The Survival Log Database",
+      "zh": "生存日志数据库",
+      "text": "Survival Log Database"
+    },
+    "FieldGuide.Texts.Words.home": {
+      "en": "Home",
+      "zh": "首页",
+      "text": "Дом"
+    },
+    "FieldGuide.Texts.Words.close": {
+      "en": "Close",
+      "zh": "关闭",
+      "text": "Закрыть"
+    },
+    "FieldGuide.Texts.Words.smaller": {
+      "en": "Smaller text",
+      "zh": "缩小文字",
+      "text": "Мельче текст"
+    },
+    "FieldGuide.Texts.Words.bigger": {
+      "en": "Larger text",
+      "zh": "放大文字",
+      "text": "Крупнее текст"
+    },
+    "FieldGuide.Texts.Words.online": {
+      "en": "Online",
+      "zh": "在线",
+      "text": "Онлайн"
+    },
+    "FieldGuide.Texts.Words.offline": {
+      "en": "Offline copy",
+      "zh": "离线版",
+      "text": "Офлайн-копия"
+    },
+    "FieldGuide.Texts.Words.download": {
+      "en": "Download for offline ({0})",
+      "zh": "下载离线版（{0}）",
+      "text": "Скачать для офлайна ({0})"
+    },
+    "FieldGuide.Texts.Words.downloadSize": {
+      "en": "Download for offline",
+      "zh": "下载离线版",
+      "text": "Скачать для офлайна"
+    },
+    "FieldGuide.Texts.Words.downloading": {
+      "en": "Downloading {0}%",
+      "zh": "下载中 {0}%",
+      "text": "Скачивание: {0}%"
+    },
+    "FieldGuide.Texts.Words.update": {
+      "en": "Update offline copy ({0})",
+      "zh": "更新离线版（{0}）",
+      "text": "Обновить офлайн-копию ({0})"
+    },
+    "FieldGuide.Texts.Words.failed": {
+      "en": "Download failed, try again",
+      "zh": "下载失败，点击重试",
+      "text": "Не удалось скачать, повторить"
+    },
+    "FieldGuide.Texts.Words.needCopy": {
+      "en": "Source is set to Offline and there is no offline copy yet. Download it here, or set Source to Auto to read the site online.",
+      "zh": "来源设为 Offline，但还没有离线版。可在此下载，或把 Source 设为 Auto 在线浏览。",
+      "text": "Для Source выбрано Offline, но офлайн-копии ещё нет. Скачайте её здесь или выберите для Source значение Auto, чтобы читать сайт онлайн."
+    },
+    "FieldGuide.Texts.Words.back": {
+      "en": "Back",
+      "zh": "返回",
+      "text": "Назад"
+    },
+    "FieldGuide.Texts.Words.minimize": {
+      "en": "Minimize",
+      "zh": "最小化",
+      "text": "Свернуть"
+    },
+    "FieldGuide.Texts.Words.maximize": {
+      "en": "Maximize",
+      "zh": "最大化",
+      "text": "Развернуть"
+    },
+    "FieldGuide.Texts.Words.restore": {
+      "en": "Restore",
+      "zh": "还原",
+      "text": "Восстановить"
+    },
+    "FieldGuide.Texts.Words.expand": {
+      "en": "Open in the large window",
+      "zh": "在大窗口中打开",
+      "text": "Открыть в большом окне"
+    },
+    "FieldGuide.about.Name": {
+      "en": "Field Guide",
+      "zh": "野外指南",
+      "text": "Field Guide"
+    },
+    "FieldGuide.about.Description": {
+      "en": "The Survival Log Database inside the game. A HUD button opens a window you can drag anywhere and resize from any edge. Hover an item, a map location or a Codex entry and press / to open its page. The phone gets a Field Guide app. The whole site can be downloaded once and read offline.",
+      "zh": "在游戏内查看生存日志数据库。HUD 按钮打开一个可随意拖动、可从任意边缘调整大小的窗口。悬停在物品、地图地点或图鉴条目上按 / 即可打开对应页面。手机上会多出「野外指南」应用。整个网站可一次下载，离线浏览。",
+      "text": "Survival Log Database прямо в игре. Кнопка на HUD открывает окно, которое можно перетащить куда угодно и растянуть за любой край. Наведите курсор на предмет, место на карте или запись Кодекса и нажмите /, чтобы открыть нужную страницу. В телефоне появляется приложение Field Guide. Весь сайт можно один раз скачать и читать офлайн."
+    },
+    "FieldGuide.config.Controls.Hotkey": {
+      "en": "Opens the Field Guide page for what the pointer is over: an item in the backpack, on a trader's shelf or in a workbench, a place on the map, or a Survival Codex entry. Over anything else it opens and closes the window. It does nothing while the pointer is over the window or while you type in a text box. Set it to None to use only the HUD button.",
+      "zh": "打开指针所指之物的野外指南页面：背包、交易货架或工作台里的物品，地图上的地点，或生存图鉴里的条目。指向其他地方时打开或关闭窗口。指针在窗口上或在输入框里打字时不起作用。设为 None 则只用 HUD 按钮。",
+      "text": "Открывает страницу Field Guide о том, на что наведён курсор: предмет в сумке, на прилавке торговца или в верстаке, место на карте или запись Кодекса выживания. Если курсор на чём-то другом, открывает и закрывает окно. Не срабатывает, пока курсор над окном или пока вы печатаете в текстовом поле. Выберите None, чтобы пользоваться только кнопкой на HUD."
+    },
+    "FieldGuide.config.Interface.UiScale": {
+      "en": "How big Field Guide's windows, panels and messages are, in percent, from 75 to 200. Set it to 0 to use the UiScale setting from Exiled's Toolkit instead.",
+      "zh": "Field Guide 的窗口、面板和提示的大小（百分比），范围 75 到 200。设为 0 时改用 Exiled's Toolkit 的 UiScale 设置。",
+      "text": "Размер окон, панелей и сообщений Field Guide в процентах, от 75 до 200. При 0 используется настройка UiScale из Exiled's Toolkit."
+    },
+    "FieldGuide.config.Site.Source": {
+      "en": "Where pages come from. Auto uses the offline copy once it is downloaded and the website before that. Online always uses the website. Offline only uses the downloaded copy.",
+      "zh": "页面来源。Auto 在下载离线版后使用离线版，之前使用网站。Online 始终使用网站。Offline 只使用已下载的离线版。",
+      "text": "Откуда берутся страницы. Auto использует офлайн-копию, когда она скачана, а до этого сайт. Online всегда использует сайт. Offline использует только скачанную копию."
+    },
+    "FieldGuide.config.Window.Layout": {
+      "en": "Where the window sits and its size, as fractions of the screen: left, top, width, height. Saved when you move or resize the window.",
+      "zh": "窗口的位置和大小，以屏幕比例表示：左、上、宽、高。移动或调整窗口大小时自动保存。",
+      "text": "Положение и размер окна в долях экрана: слева, сверху, ширина, высота. Сохраняется, когда вы перемещаете окно или меняете его размер."
+    },
+    "FieldGuide.config.Window.TextSize": {
+      "en": "How big the site's text is in the window, in percent. The A- and A+ buttons on the title bar change it and save it here.",
+      "zh": "窗口中网站文字的大小（百分比）。标题栏的 A- 和 A+ 按钮会调整并保存此值。",
+      "text": "Размер текста сайта в окне, в процентах. Кнопки A- и A+ в заголовке окна меняют его и сохраняют здесь."
+    }
+  }
+}

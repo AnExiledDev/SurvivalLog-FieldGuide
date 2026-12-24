@@ -10,13 +10,13 @@ A BepInEx mod for Survival Log. Read the [Survival Log Database](https://sldb.co
 - **Book button on the HUD:** a book button in the bottom-left tool column opens and closes the window.
 - **Phone app:** the phone's home screen gets a Field Guide app that shows the site's phone layout. Its top bar minimizes it (it opens again on the same page), moves the page to the large window, or closes it. `Back` closes it too.
 - **Offline copy:** the title bar offers `Download for offline` (about 150 MB). Once downloaded, the guide reads the copy on your PC, no internet needed, and offers an update when the site has a newer one.
-- **Follows the game's language:** English or Chinese.
+- **Follows the game's language:** English, Chinese, Korean, Japanese, Russian or French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
 
 While the pointer is over the window or the phone app is open, typing goes to the guide (for the site's search) and the game's hotkeys wait.
 
 ## Requirements
 
-- Survival Log 1.2.24330. It's built for this version, so a game update can break it until the mod is updated.
+- Survival Log 1.2.24806. It's built for this version, so a game update can break it until the mod is updated.
 - [BepInEx for Survival Log](https://www.nexusmods.com/survivallog/mods/12). Install it first.
 - An internet connection to read the site online or to download the offline copy.
 - [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.33.0 or newer. Field Guide does not load without it. It puts the phone app in the phone's dock with the game's apps, and keeps the `/` key quiet while you type in a text box in any mod's window. When the HUD has more than four tool buttons, it lays them out in columns of four. Its UI size setting also sizes what is in the window.
