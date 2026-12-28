@@ -5,7 +5,7 @@ A BepInEx mod for Survival Log. Read the [Survival Log Database](https://sldb.co
 ## What it does
 
 - **Look things up with `/`:** hover an item in your backpack, on a trader's shelf or in a workbench (brewer, cooker, freezer and the rest), a location on the map, or an entry in the Survival Codex, and press `/` to open its page. In the Codex, `/` over the panel on the right opens the selected entry. Over nothing, `/` opens or closes the window.
-- **A window you place yourself:** drag it by its title bar and resize it from any edge or corner. It opens where you left it, at the size you left it. `A-` and `A+` on the title bar make the text smaller or larger. The buttons at the top right minimize it to its title bar, maximize it to fill the screen, or close it.
+- **A window you place yourself:** drag it by its title bar and resize it from any edge or corner. It opens where you left it, at the size you left it. `A-` and `A+` on the title bar make the text smaller or larger, with the size shown between them. The arrow goes back to the page you read before, and the house goes to the site's front page. The buttons at the top right minimize it to its title bar, maximize it to fill the screen, or close it.
 - **UI size:** Exiled's Toolkit's UI size setting (`UiScale`) makes everything in the window bigger or smaller, and the window keeps the place and size you gave it. The book button and the phone app stay at the game's size. To size this mod on its own, set Field Guide's `UiScale` under Interface. At 0, the default, it follows the Toolkit.
 - **Book button on the HUD:** a book button in the bottom-left tool column opens and closes the window.
 - **Phone app:** the phone's home screen gets a Field Guide app that shows the site's phone layout. Its top bar minimizes it (it opens again on the same page), moves the page to the large window, or closes it. `Back` closes it too.
@@ -39,7 +39,7 @@ See [CONFIG.md](CONFIG.md).
 
 ## Troubleshooting
 
-The mod writes `BepInEx\field-guide.log`. A working install logs `===== Field Guide 0.3.10 started` when the game starts. If the book button never shows, check that line and look for errors in `BepInEx\LogOutput.log`. If a download fails, both logs say why. Press the button again to retry.
+The mod writes `BepInEx\field-guide.log`. A working install logs `===== Field Guide 0.4.0 started` when the game starts. If the book button never shows, check that line and look for errors in `BepInEx\LogOutput.log`. If a download fails, both logs say why. Press the button again to retry.
 
 ## Feedback
 

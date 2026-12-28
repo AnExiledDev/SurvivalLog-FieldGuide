@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0
+
+- Made for Survival Log 1.2.25264.
+- New look for the window and the phone app. They're flat, in the same colors as the new Cooking Hub and Crafting Hub.
+- The title bar has a Back button now. It takes you back through the pages you read.
+- The text size shows between A- and A+.
+- The Home button is a small house now.
+- Fixed: in Korean, Japanese, Russian and French, the Home button used the word for a house you live in.
+
 ## 0.3.10
 
 - Made for Survival Log 1.2.25264.

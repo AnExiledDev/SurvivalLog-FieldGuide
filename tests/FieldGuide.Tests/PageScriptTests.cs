@@ -501,6 +501,48 @@ public class PageScriptTests
         Assert.Equal(Local + "/en/items/crackers/", page.Text("guideFrame().src"));
     }
 
+    // ===== The Back button =====
+
+    [Fact]
+    public void Back_returns_through_the_pages_the_reader_followed_and_then_has_nowhere_to_go()
+    {
+        var page = Opened();
+
+        page.Run("siteSays('field-guide', '/en/'); siteSays('field-guide', '/en/items/'); siteSays('field-guide', '/en/items/crackers/')");
+        page.Click("windowButton('back')");
+        Assert.Equal(InWindow("/en/items/"), page.Text("guideFrame().src"));
+
+        page.Run("siteSays('field-guide', '/en/items/')");
+        page.Click("windowButton('back')");
+        Assert.Equal(InWindow("/en/"), page.Text("guideFrame().src"));
+        Assert.True(page.Is("windowButton('back').disabled"));
+    }
+
+    /// <summary>A look-up opens the site's go page, which sends the reader on. Going back to it would bring them forward again.</summary>
+    [Fact]
+    public void Back_from_a_looked_up_page_skips_the_address_that_led_there()
+    {
+        var page = Opened();
+
+        page.Run("siteSays('field-guide', '/en/maps/'); window.__slfieldguide.show('item', 7); siteSays('field-guide', '/en/items/crackers/'); siteSays('field-guide', '/en/items/bread/')");
+        page.Click("windowButton('back')");
+        Assert.Equal(InWindow("/en/items/crackers/"), page.Text("guideFrame().src"));
+
+        page.Run("siteSays('field-guide', '/en/items/crackers/')");
+        page.Click("windowButton('back')");
+        Assert.Equal(InWindow("/en/maps/"), page.Text("guideFrame().src"));
+    }
+
+    [Fact]
+    public void Back_is_off_until_the_reader_leaves_the_first_page()
+    {
+        var page = Opened();
+
+        page.Run("siteSays('field-guide', '/en/'); siteSays('field-guide', '/en/')");
+
+        Assert.True(page.Is("windowButton('back').disabled"));
+    }
+
     // ===== UI size (Exiled's Toolkit) =====
 
     // Stands in for Exiled's Toolkit's window.ExiledUi: keeps what each call handed it, and zoomTo(z) draws every

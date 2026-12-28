@@ -34,6 +34,8 @@
   var BOOK_STROKES = ['M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z', 'M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z'];
   // The window buttons, drawn on a 10-unit grid the way a desktop window draws them.
   var ICONS = {
+    home: 'M1 5.2L5 1.5l4 3.7M2.2 4.4v4.1h5.6V4.4',
+    back: 'M6.5 1.5L3 5l3.5 3.5',
     minimize: 'M1.5 8.5h7',
     maximize: 'M1.5 1.5h7v7h-7z',
     restore: 'M3.5 1.5h5v5M1.5 3.5h5v5h-5z',
@@ -41,6 +43,8 @@
   };
   // The title bar's height with the window's border, which is all a minimized window keeps.
   var BAR_PX = 22;
+  // How many pages the window's Back button remembers.
+  var TRAIL_MAX = 50;
   // The site names the page it is on in a message to the game's root page (src/designs/depot/Frame.astro).
   var SITE_AT = 'slfg-at|';
   // The plugin hands over the words in the game's language (Texts.cs) before its first call and whenever the language
@@ -48,7 +52,7 @@
   var ENGLISH = {
     title: 'Field Guide', tip: 'The Survival Log Database. Hover an item, a map location or a Codex entry and press {0} to look it up',
     tipNoKey: 'The Survival Log Database',
-    home: 'Home', close: 'Close', back: 'Back', smaller: 'Smaller text', bigger: 'Larger text',
+    close: 'Close', back: 'Back', smaller: 'Smaller text', bigger: 'Larger text',
     minimize: 'Minimize', maximize: 'Maximize', restore: 'Restore', expand: 'Open in the large window',
     needCopy: 'Source is set to Offline and there is no offline copy yet. Download it here, or set Source to Auto to read the site online.'
   };
@@ -63,6 +67,9 @@
   var isMaximized = false;
   var isMinimized = false;
   var path = null;
+  // The pages read before this one, newest last, and whether a page the guide asked for has yet to say where it is.
+  var trail = [];
+  var isArriving = false;
   var phone = { isOpen: false, path: null };
   var hasReportedPageAccess = false;
   var hasReportedHudPlaced = false;
@@ -152,31 +159,61 @@
     var at = parts[1] || '';
 
     if (at.charAt(0) !== '/' || at.charAt(1) === '/') return;
-    if (parts[0] === FRAME_NAME && isOpen) path = pageFromSite(at);
+    if (parts[0] === FRAME_NAME && isOpen) arrive(pageFromSite(at));
     else if (parts[0] === PHONE_FRAME_NAME && phone.screen) phone.at = pageFromSite(at);
+  }
+
+  // A page the guide asked for names itself once it loads. Any page after that is a link the reader followed.
+  function arrive(at) {
+    if (!isArriving && at !== path) remember(path);
+
+    isArriving = false;
+    path = at;
+    renderBack();
+  }
+
+  // The go page only sends the reader on to another page, so going back to it would bring them right here again.
+  function remember(at) {
+    if (!at || at.indexOf('/go/') >= 0) return;
+
+    trail.push(at);
+
+    if (trail.length > TRAIL_MAX) trail.shift();
+  }
+
+  function goBack() {
+    if (trail.length) load(trail.pop());
   }
 
   // ===== The window =====
 
   var CSS = [
-    '#fg-win{position:fixed;z-index:2147483000;display:none;flex-direction:column;background:#16130f;border:1px solid rgba(251,176,52,.55);border-radius:6px;box-shadow:0 8px 28px rgba(0,0,0,.6);overflow:hidden;font-family:inherit}',
+    '#fg-win{position:fixed;z-index:2147483000;display:none;flex-direction:column;background:#17130f;border:1px solid #5a4d3e;border-radius:10px;overflow:hidden;font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif}',
     '#fg-win.is-open{display:flex}',
-    '.fg-bar{flex:none;display:flex;align-items:center;gap:4px;height:20px;padding:0 2px 0 8px;background:#2a2016;color:#fbb034;cursor:move;user-select:none;font-size:11px}',
-    '.fg-title{font-weight:bold;white-space:nowrap}',
-    '.fg-chip{font-size:9px;line-height:12px;color:#c8b48a;border:1px solid rgba(251,176,52,.35);border-radius:7px;padding:0 5px;white-space:nowrap}',
+    '.fg-bar{flex:none;display:flex;align-items:center;gap:4px;height:20px;padding:0 3px 0 9px;background:#2c251e;color:#ece6da;cursor:move;user-select:none;font-size:11px}',
+    '.fg-title{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:bold;color:#ffc933;white-space:nowrap}',
+    '.fg-chip{flex:none;font-size:9px;line-height:14px;color:#a9a196;background:#0f0c0a;border-radius:7px;padding:0 6px;white-space:nowrap}',
     '.fg-gap{flex:1}',
-    '.fg-btn{background:transparent;color:#fbb034;border:1px solid rgba(251,176,52,.45);border-radius:3px;padding:0 5px;font-size:10px;line-height:14px;cursor:pointer;white-space:nowrap}',
-    '.fg-btn:hover{background:rgba(251,176,52,.15)}',
-    '.fg-btn:disabled{opacity:.6;cursor:default}',
-    '.fg-x{border:none;font-size:14px;line-height:14px;padding:0 5px}',
-    '.fg-win-btn{border:none;padding:2px 4px;line-height:0}',
+    '.fg-size{flex:none;min-width:26px;text-align:center;font-size:10px;color:#a9a196}',
+    '.fg-btn{flex:none;background:#40372d;color:#ece6da;border:none;border-radius:4px;padding:0 6px;font-family:inherit;font-size:10px;line-height:16px;cursor:pointer;white-space:nowrap}',
+    '.fg-btn:hover{background:#5a4d3e}',
+    '.fg-btn:disabled{opacity:.45;cursor:default}',
+    '.fg-btn:disabled:hover{background:#40372d}',
+    '.fg-get{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;background:#ffc933;color:#17130f;font-weight:bold}',
+    '.fg-get:hover{background:#ffd865}',
+    '.fg-get:disabled,.fg-get:disabled:hover{background:#40372d;color:#ece6da;opacity:1}',
+    '.fg-x,.fg-win-btn,.fg-win-btn:disabled:hover{background:transparent}',
+    '.fg-x{font-size:14px;padding:0 5px}',
+    '.fg-win-btn{padding:3px 5px;line-height:0}',
     '.fg-icon{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1.2}',
-    '#fg-win.is-min .fg-body,#fg-win.is-min .fg-grip,#fg-win.is-min .fg-gap,#fg-win.is-min .fg-get,#fg-win.is-max .fg-grip{display:none}',
+    '#fg-win.is-min .fg-body,#fg-win.is-min .fg-grip,#fg-win.is-min .fg-gap,#fg-win.is-min .fg-get,#fg-win.is-min .fg-back,#fg-win.is-min .fg-size,#fg-win.is-max .fg-grip{display:none}',
+    '#fg-win.is-min{border-radius:7px}',
     '#fg-win.is-max{border-radius:0}',
     '#fg-win.is-max .fg-bar{cursor:default}',
-    '.fg-body{flex:1;position:relative;background:#16130f}',
-    '.fg-frame{position:absolute;left:0;top:0;width:100%;height:100%;border:0;background:#16130f;transform-origin:0 0}',
-    '.fg-empty{position:absolute;left:0;top:0;right:0;bottom:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;color:#c8c8c8;font-size:14px;text-align:center}',
+    '.fg-body{flex:1;position:relative;background:#17130f}',
+    '.fg-frame{position:absolute;left:0;top:0;width:100%;height:100%;border:0;background:#17130f;transform-origin:0 0}',
+    '.fg-empty{position:absolute;left:0;top:0;right:0;bottom:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;color:#d9cfc0;font-size:14px;line-height:1.5;text-align:center}',
+    '.fg-empty .fg-get{flex:none;max-width:100%;border-radius:8px;padding:0 14px;font-size:13px;line-height:32px}',
     '.fg-body.is-empty .fg-empty{display:flex}',
     '.fg-body.is-empty .fg-frame{display:none}',
     '.fg-grip{position:absolute;z-index:2}',
@@ -209,9 +246,11 @@
     bar.appendChild(make(document, 'span', 'fg-chip'));
     bar.appendChild(actButton('download', 'fg-btn fg-get'));
     bar.appendChild(make(document, 'span', 'fg-gap'));
+    bar.appendChild(actButton('back', 'fg-btn fg-win-btn fg-back'));
+    bar.appendChild(actButton('home', 'fg-btn fg-win-btn fg-home'));
     bar.appendChild(actButton('smaller', 'fg-btn fg-smaller', 'A-'));
+    bar.appendChild(make(document, 'span', 'fg-size'));
     bar.appendChild(actButton('bigger', 'fg-btn fg-bigger', 'A+'));
-    bar.appendChild(actButton('home', 'fg-btn fg-home'));
     bar.appendChild(actButton('minimize', 'fg-btn fg-win-btn fg-min'));
     bar.appendChild(actButton('maximize', 'fg-btn fg-win-btn fg-max'));
     bar.appendChild(actButton('close', 'fg-btn fg-x', '\u00d7'));
@@ -238,6 +277,9 @@
 
     ui = { root: root, bar: bar, body: body, frame: frame, shield: shield };
     path = null;
+    trail = [];
+    drawIcon(root.querySelector('.fg-back'), 'back');
+    drawIcon(root.querySelector('.fg-home'), 'home');
     sizeWindow();
   }
 
@@ -281,7 +323,6 @@
     var gets = ui.root.querySelectorAll('.fg-get');
 
     ui.root.querySelector('.fg-title').textContent = say('title');
-    ui.root.querySelector('.fg-home').textContent = say('home');
     ui.root.querySelector('.fg-x').title = say('close');
     renderWindowButtons();
     ui.root.querySelector('.fg-smaller').title = say('smaller');
@@ -295,10 +336,15 @@
       node.disabled = !view.canDownload;
     });
     ui.body.className = view.base ? 'fg-body' : 'fg-body is-empty';
+    renderBack();
     scaleFrame();
 
     // A minimized bar is as wide as its buttons, and their text can change while it is down.
     if (isMinimized) report();
+  }
+
+  function renderBack() {
+    if (ui) ui.root.querySelector('.fg-back').disabled = !trail.length;
   }
 
   function renderWindowButtons() {
@@ -321,6 +367,7 @@
     style.width = round(100 / scale) + '%';
     style.height = round(100 / scale) + '%';
     style.transform = 'scale(' + round(scale) + ')';
+    ui.root.querySelector('.fg-size').textContent = textSize + '%';
   }
 
   function resizeText(step) {
@@ -401,7 +448,15 @@
   }
 
   function navigate(to) {
+    if (to !== path) remember(path);
+
+    load(to);
+  }
+
+  function load(to) {
     path = to;
+    isArriving = true;
+    renderBack();
 
     if (view.base) ui.frame.src = siteAddress(to, 'window');
   }
@@ -455,6 +510,7 @@
     if (act === 'close') close();
     else if (act === 'minimize') setShape(isMaximized, !isMinimized);
     else if (act === 'maximize') setShape(!isMaximized, false);
+    else if (act === 'back') goBack();
     else if (act === 'home') navigate(homePath());
     else if (act === 'smaller') resizeText(-TEXT_STEP);
     else if (act === 'bigger') resizeText(TEXT_STEP);
@@ -532,7 +588,7 @@
     hasView = true;
     render();
 
-    if (ui && path && next.base && next.base !== hadBase) navigate(path);
+    if (ui && path && next.base && next.base !== hadBase) load(path);
 
     showHudWords();
     refreshPhone();
@@ -994,17 +1050,19 @@
   // its narrow width gives the site's phone layout.
   var PHONE_CSS = [
     '.app.is-fg .app-icon{background:linear-gradient(180deg,#9fd77a,#3f7a2a)}',
-    '.fg-phone{position:absolute;left:0;top:0;right:0;bottom:0;z-index:50;display:flex;flex-direction:column;background:#16130f}',
-    '.fg-phone-bar{flex:none;display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;background:#2a2016;color:#fbb034;font-size:15px}',
-    '.fg-phone-back{background:transparent;border:1px solid rgba(251,176,52,.45);border-radius:4px;color:#fbb034;padding:3px 10px;font-size:13px;cursor:pointer}',
-    '.fg-phone-title{flex:1}',
-    '.fg-phone-btn{background:transparent;border:none;color:#fbb034;padding:6px;line-height:0;cursor:pointer}',
-    '.fg-phone-x{font-size:20px;line-height:16px;padding:4px 6px}',
+    '.fg-phone{position:absolute;left:0;top:0;right:0;bottom:0;z-index:50;display:flex;flex-direction:column;background:#17130f}',
+    '.fg-phone-bar{flex:none;display:flex;align-items:center;gap:8px;height:42px;padding:0 8px;background:#2c251e;color:#ece6da;font-size:15px}',
+    '.fg-phone-back{flex:none;background:#40372d;border:none;border-radius:8px;color:#ece6da;padding:0 12px;font-size:13px;line-height:28px;cursor:pointer}',
+    '.fg-phone-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:bold;color:#ffc933}',
+    '.fg-phone-btn{flex:none;background:transparent;border:none;border-radius:8px;color:#ece6da;padding:7px;line-height:0;cursor:pointer}',
+    '.fg-phone-back:hover,.fg-phone-btn:hover{background:#5a4d3e}',
+    '.fg-phone-x{font-size:20px;line-height:16px;padding:5px 7px}',
     '.fg-icon{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.2}',
-    '.fg-phone-frame{flex:1;width:100%;border:0;background:#16130f}',
-    '.fg-phone-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;color:#c8c8c8;font-size:14px;text-align:center}',
-    '.fg-phone-get{background:transparent;border:1px solid rgba(251,176,52,.45);border-radius:4px;color:#fbb034;padding:4px 10px;font-size:13px;cursor:pointer}',
-    '.fg-phone-get:disabled{opacity:.6;cursor:default}'
+    '.fg-phone-frame{flex:1;width:100%;border:0;background:#17130f}',
+    '.fg-phone-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;color:#d9cfc0;font-size:14px;line-height:1.5;text-align:center}',
+    '.fg-phone-get{background:#ffc933;border:none;border-radius:8px;color:#17130f;font-weight:bold;padding:0 14px;font-size:13px;line-height:32px;cursor:pointer}',
+    '.fg-phone-get:hover{background:#ffd865}',
+    '.fg-phone-get:disabled,.fg-phone-get:disabled:hover{background:#40372d;color:#ece6da;cursor:default}'
   ].join('\n');
 
   // The app this page was given, while it is still on the page. Exiled's Toolkit moves it into the phone's dock, which

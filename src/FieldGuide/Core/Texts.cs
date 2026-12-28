@@ -16,7 +16,6 @@ public static class Texts
         ["title"] = new("Field Guide", "野外指南"),
         ["tip"] = new("The Survival Log Database. Hover an item, a map location or a Codex entry and press {0} to look it up", "生存日志数据库。悬停在物品、地图地点或图鉴条目上按 {0} 即可查看"),
         ["tipNoKey"] = new("The Survival Log Database", "生存日志数据库"),
-        ["home"] = new("Home", "首页"),
         ["close"] = new("Close", "关闭"),
         ["smaller"] = new("Smaller text", "缩小文字"),
         ["bigger"] = new("Larger text", "放大文字"),
