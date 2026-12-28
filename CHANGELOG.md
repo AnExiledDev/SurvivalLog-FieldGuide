@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.10
+
+- Made for Survival Log 1.2.25264.
+- Fixed: with AetherStorage installed, the Field Guide key could do nothing when you pointed at an item on the bag or trade screen.
+- AetherStorage swaps the game's bag and trade screens for its own copies and changes their file names. It shouldn't do that. Mods often find a screen by its file name, so renaming it can break any mod that works with that screen. The rename wasn't needed either, because AetherStorage's copy of the shop screen keeps its name. Field Guide now finds these screens even when they have been renamed, as long as you have Exiled's Toolkit 0.50.2 or later.
+
 ## 0.3.9
 
 - Now in Korean, Japanese, Russian and French too. These are machine translations. They need Exiled's Toolkit 0.47.0 or later.

@@ -853,6 +853,20 @@ public class PageScriptTests
         Assert.Equal(InWindow("/en/go/?item=56"), page.Text("guideFrame().src"));
     }
 
+    /// <summary>AetherStorage loads its own copies of the bag and trade screens under other file names, into the game's frames.</summary>
+    [Theory]
+    [InlineData("Backpack")]
+    [InlineData("Trade")]
+    public void An_item_is_found_on_a_screen_whose_file_another_mod_renamed(string frameId)
+    {
+        var page = Ready();
+
+        page.Run($"vuePage('file:///game/mods/cache/{frameId}.html', {{ tooltipState: {{ visible: true, item: {{ id: 777, cfgId: 56 }} }} }}); document.querySelectorAll('iframe').forEach(function (f) {{ if (/cache/.test(f.src)) f.id = '{frameId}'; }})");
+        page.Lookup();
+
+        Assert.Equal(InWindow("/en/go/?item=56"), page.Text("guideFrame().src"));
+    }
+
     [Fact]
     public void The_hotkey_over_a_map_marker_opens_that_place()
     {

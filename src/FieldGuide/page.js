@@ -808,13 +808,19 @@
 
   // ===== The game's pages =====
 
+  // The address of the page in frame. The Toolkit (0.50.2 and newer) knows the bag and trade screens when another mod
+  // has renamed their files.
+  function addressOf(frame) {
+    return etk && etk.pageAddress ? etk.pageAddress(frame) : frame.src || '';
+  }
+
   // The game's pages are same-origin iframes, so their documents can be reached from here.
   function gameDocs() {
     var frames = document.querySelectorAll('iframe');
     var docs = [];
 
     for (var i = 0; i < frames.length; i++) {
-      var src = frames[i].src || '';
+      var src = addressOf(frames[i]);
       var doc = null;
 
       if (ui && frames[i] === ui.frame) continue;
