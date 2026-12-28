@@ -2,7 +2,7 @@
 
 ## 0.4.0
 
-- Made for Survival Log 1.2.25264.
+- Made for Survival Log 1.3.25706.
 - New look for the window and the phone app. They're flat, in the same colors as the new Cooking Hub and Crafting Hub.
 - The title bar has a Back button now. It takes you back through the pages you read.
 - The text size shows between A- and A+.
