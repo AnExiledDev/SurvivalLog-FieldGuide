@@ -23,7 +23,7 @@ public static class Texts
         ["offline"] = new("Offline copy", "离线版"),
         ["download"] = new("Download for offline ({0})", "下载离线版（{0}）"),
         ["downloadSize"] = new("Download for offline", "下载离线版"),
-        ["downloading"] = new("Downloading {0}%", "下载中 {0}%"),
+        ["downloading"] = new("Downloading {0}% ({1})", "下载中 {0}%（{1}）"),
         ["update"] = new("Update offline copy ({0})", "更新离线版（{0}）"),
         ["failed"] = new("Download failed, try again", "下载失败，点击重试"),
         ["needCopy"] = new("Source is set to Offline and there is no offline copy yet. Download it here, or set Source to Auto to read the site online.", "来源设为 Offline，但还没有离线版。可在此下载，或把 Source 设为 Auto 在线浏览。"),

@@ -1,9 +1,7 @@
 using System;
-using System.Globalization;
 using System.IO;
-using System.IO.Compression;
+using System.Linq;
 using System.Net.Http;
-using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
 using FieldGuide.Core;
@@ -11,31 +9,34 @@ using FieldGuide.Core;
 namespace FieldGuide.Adapters;
 
 /// <summary>
-/// The downloaded copy of the site, in BepInEx/FieldGuide/site with its build in version.txt. Downloads run on a
-/// background task; the session reads <see cref="State"/> each frame. A download is checked against the SHA-256 the
-/// site publishes before it replaces the copy in place, so a broken download never leaves a broken copy.
+/// The downloaded copy of the site, in BepInEx/FieldGuide/parts. Downloads run on a background task; the session reads
+/// <see cref="State"/> each frame and the window's server reads <see cref="Files"/>. Only pieces that are new on the
+/// site are downloaded, and the copy in use stays until all of them are here.
 /// </summary>
 internal sealed class OfflineCopy
 {
-    private const string InfoUrl = GuideView.OnlineBase + "/offline/version.json";
-
-    private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromMinutes(30) };
-
+    private readonly HttpClient _http;
+    private readonly string _address;
     private readonly string _folder;
+    private readonly PartsFolder _parts;
     private readonly Action<string> _log;
     private readonly object _gate = new();
     private OfflineState _state;
+    private ISiteFiles? _files;
     private int _isDownloading;
     private int _hasCheckedSite;
 
-    public OfflineCopy(string folder, Action<string> log)
+    public OfflineCopy(string siteBase, string folder, string modVersion, Action<string> log)
     {
+        _address = siteBase + "/offline/";
+        // Limits are per read (PartDownloader), because a download on a slow connection can take any time at all.
+        _http = new HttpClient(new SocketsHttpHandler { ConnectTimeout = TimeSpan.FromSeconds(15) }) { Timeout = Timeout.InfiniteTimeSpan };
+        _http.DefaultRequestHeaders.UserAgent.ParseAdd("SurvivalLog-FieldGuide/" + modVersion);
         _folder = folder;
+        _parts = new PartsFolder(Path.Combine(folder, "parts"));
         _log = log;
         _state = ReadDisk();
     }
-
-    public string SiteFolder => Path.Combine(_folder, "site");
 
     public OfflineState State
     {
@@ -45,20 +46,35 @@ internal sealed class OfflineCopy
         }
     }
 
-    private string VersionFile => Path.Combine(_folder, "version.txt");
+    /// <summary>The copy's files, or null when there is no copy.</summary>
+    public ISiteFiles? Files
+    {
+        get
+        {
+            lock (_gate) return _files;
+        }
+    }
 
-    /// <summary>Asks the site once per game start what its offline copy weighs and whether ours is older.</summary>
+    /// <summary>Asks the site once per game start what a download would weigh and whether our copy is older.</summary>
     public void CheckSite()
     {
         if (Interlocked.Exchange(ref _hasCheckedSite, 1) == 1) return;
+
+        var before = State;
 
         Task.Run(async () =>
         {
             try
             {
-                var site = await FetchInfo();
+                var site = await FetchList("");
+                var missing = _parts.MissingBytes(site);
+                var isCurrent = _parts.Installed() is { } copy && site.IsMadeOf(copy.Files);
 
-                lock (_gate) _state = _state.WithSiteBundle(site);
+                lock (_gate)
+                {
+                    // A download that ran in the meantime knows better.
+                    if (_state == before) _state = _state.WithSite(missing, isCurrent);
+                }
             }
             catch (Exception ex)
             {
@@ -71,22 +87,19 @@ internal sealed class OfflineCopy
     {
         if (Interlocked.Exchange(ref _isDownloading, 1) == 1) return;
 
-        var hadCopy = State.HasCopy;
-
-        Set(new OfflineState.Downloading(0, hadCopy));
+        Set(new OfflineState.Downloading(0, 0, State.HasCopy));
         Task.Run(async () =>
         {
             try
             {
                 var version = await DownloadAndInstall();
 
-                Set(new OfflineState.Ready(version, 0));
                 _log("offline copy " + version + " installed");
             }
             catch (Exception ex)
             {
-                Set(new OfflineState.Failed(ex.Message, HasSite()));
-                _log("offline download failed: " + ex);
+                Set(new OfflineState.Failed(ex.Message, Files != null));
+                _log("offline download failed, what was downloaded is kept for the next try: " + ex);
             }
             finally
             {
@@ -99,116 +112,118 @@ internal sealed class OfflineCopy
     {
         try
         {
-            SiteSwap.Recover(SiteFolder, Path.Combine(_folder, "site-old"));
-        }
-        catch (Exception ex)
-        {
-            _log("could not bring back the offline copy left by a failed update: " + ex.Message);
-        }
+            if (_parts.Installed() is { } copy)
+            {
+                _files = Open(copy);
+                Task.Run(DeleteOlderCopy);
 
-        try
-        {
-            if (File.Exists(VersionFile) && HasSite()) return new OfflineState.Ready(File.ReadAllText(VersionFile).Trim(), 0);
+                return new OfflineState.Ready(copy.Version, 0);
+            }
+
+            // From Field Guide 0.4.0 or older. An update that failed there could leave the copy in site-old.
+            var older = new[] { "site", "site-old" }.Select(name => Path.Combine(_folder, name)).FirstOrDefault(path => File.Exists(Path.Combine(path, "index.html")));
+
+            if (older != null)
+            {
+                _files = new FolderFiles(older);
+
+                return new OfflineState.Ready("", 0);
+            }
         }
         catch (Exception ex)
         {
-            _log("could not read the offline copy's version, treating it as missing: " + ex.Message);
+            _log("could not read the offline copy, treating it as missing: " + ex.Message);
         }
 
         return new OfflineState.Missing(0);
     }
 
-    /// <summary>Whether there is a copy the window can read. Checked on disk, so a failed download never claims a copy it lost.</summary>
-    private bool HasSite() => File.Exists(Path.Combine(SiteFolder, "index.html"));
+    private PartsFiles Open(InstalledCopy copy) => new(copy.Files.Select(_parts.ZipPath).ToList(), (zip, ex) =>
+    {
+        _log("the offline copy has a damaged file and needs a new download, which only fetches that file: " + zip + ": " + ex.Message);
+
+        // While a download runs it says itself how it ends.
+        lock (_gate)
+        {
+            _files = null;
+            _state = _state is OfflineState.Downloading going ? going with { KeptCopy = false } : new OfflineState.Missing(0);
+        }
+
+        try
+        {
+            File.Delete(zip);
+        }
+        catch (Exception deleteError)
+        {
+            _log("could not delete it: " + deleteError.Message);
+        }
+    });
 
     private void Set(OfflineState state)
     {
         lock (_gate) _state = state;
     }
 
-    private async Task<BundleInfo> FetchInfo()
+    private async Task<SiteParts> FetchList(string query)
     {
-        var json = await Http.GetStringAsync(InfoUrl + "?t=" + DateTime.UtcNow.Ticks.ToString(CultureInfo.InvariantCulture));
+        using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(60));
+        var json = await _http.GetStringAsync(_address + "parts.json" + query, limit.Token);
 
-        return BundleInfo.TryParse(json, out var info) ? info : throw new InvalidDataException("the site's version.json could not be read");
+        return SiteParts.Parse(json) ?? throw new InvalidDataException("the site's parts.json could not be read");
     }
 
     private async Task<string> DownloadAndInstall()
     {
-        var info = await FetchInfo();
-        var zip = Path.Combine(_folder, "download.zip");
-        var fresh = Path.Combine(_folder, "site-new");
-        var old = Path.Combine(_folder, "site-old");
+        _parts.Create();
 
-        Directory.CreateDirectory(_folder);
-        await Fetch(Offline.BundleAddress(GuideView.OnlineBase, info), zip, info.Bytes);
+        // The site counts downloads by this address, and carrying on with an old one is not a new download.
+        var site = await FetchList(_parts.HasUnfinished() ? "" : "?download=1");
 
-        if (!string.Equals(Sha256(zip), info.Sha256, StringComparison.OrdinalIgnoreCase)) throw new InvalidDataException("the download does not match the site's checksum");
+        var inUse = _parts.Installed()?.Files ?? Array.Empty<string>();
 
-        DeleteFolder(fresh);
-        ZipFile.ExtractToDirectory(zip, fresh);
-        File.Delete(zip);
-        SiteSwap.Recover(SiteFolder, old);
-        DeleteFolder(old);
-        SiteSwap.Replace(SiteFolder, fresh, old);
-        File.WriteAllText(VersionFile, info.Version);
-        TryDeleteFolder(old);
-
-        return info.Version;
-    }
-
-    private async Task Fetch(string url, string path, long expectedBytes)
-    {
-        using var response = await Http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead);
-
-        response.EnsureSuccessStatusCode();
-
-        var total = response.Content.Headers.ContentLength ?? expectedBytes;
-        var buffer = new byte[1 << 16];
-        var done = 0L;
-        var shownPercent = 0;
-        int read;
-
-        await using var source = await response.Content.ReadAsStreamAsync();
-        await using var target = File.Create(path);
-
-        while ((read = await source.ReadAsync(buffer)) > 0)
+        // Pieces of an older download that was never finished.
+        _parts.KeepOnly(inUse.Concat(site.Parts.Select(p => p.File)));
+        await new PartDownloader(_http, _address + "parts/", _parts, _log).Fetch(site, (done, total) =>
         {
-            await target.WriteAsync(buffer.AsMemory(0, read));
-            done += read;
+            lock (_gate)
+            {
+                // Whole megabytes, because the window redraws whenever the state changes.
+                if (_state is OfflineState.Downloading now) _state = now with { Done = done / 1_000_000 * 1_000_000, Total = total };
+            }
+        });
+        _parts.Install(site);
+        Use(new InstalledCopy(site.Version, site.Parts.Select(p => p.File).ToList()));
 
-            var percent = Offline.Percent(done, total);
+        return site.Version;
+    }
 
-            if (percent == shownPercent) continue;
+    private void Use(InstalledCopy copy)
+    {
+        ISiteFiles? before;
 
-            shownPercent = percent;
-            Set(new OfflineState.Downloading(percent, State.HasCopy));
+        lock (_gate)
+        {
+            before = _files;
+            _files = Open(copy);
+            _state = new OfflineState.Ready(copy.Version, 0);
         }
+
+        (before as IDisposable)?.Dispose();
+        _parts.KeepOnly(copy.Files);
+        DeleteOlderCopy();
     }
 
-    private static string Sha256(string path)
-    {
-        using var stream = File.OpenRead(path);
-        using var sha = SHA256.Create();
-
-        return Convert.ToHexString(sha.ComputeHash(stream));
-    }
-
-    private static void DeleteFolder(string path)
-    {
-        if (Directory.Exists(path)) Directory.Delete(path, true);
-    }
-
-    // The local server may still be sending a file from the old copy; what is left is cleared before the next download.
-    private void TryDeleteFolder(string path)
+    /// <summary>What Field Guide 0.4.0 and older left: the copy as sixty thousand files, and a zip that never finished.</summary>
+    private void DeleteOlderCopy()
     {
         try
         {
-            DeleteFolder(path);
+            foreach (var name in new[] { "site", "site-old", "site-new" }.Select(name => Path.Combine(_folder, name)).Where(Directory.Exists)) Directory.Delete(name, true);
+            foreach (var name in new[] { "download.zip", "version.txt" }) File.Delete(Path.Combine(_folder, name));
         }
         catch (Exception ex)
         {
-            _log("the previous offline copy could not be removed yet: " + ex.Message);
+            _log("the older offline copy could not be removed yet, the next game start tries again: " + ex.Message);
         }
     }
 }

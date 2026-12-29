@@ -21,7 +21,7 @@ public static class GuideView
     {
         OfflineState.Missing { Bytes: > 0 } missing => new(Format(Texts.Get("download", isChinese), Offline.Megabytes(missing.Bytes)), true),
         OfflineState.Missing => new(Texts.Get("downloadSize", isChinese), true),
-        OfflineState.Downloading downloading => new(Format(Texts.Get("downloading", isChinese), downloading.Percent.ToString(System.Globalization.CultureInfo.InvariantCulture)), false),
+        OfflineState.Downloading downloading => new(Format(Texts.Get("downloading", isChinese), Offline.Percent(downloading.Done, downloading.Total).ToString(System.Globalization.CultureInfo.InvariantCulture)).Replace("{1}", Offline.Progress(downloading.Done, downloading.Total)), false),
         OfflineState.Ready { NewerBytes: > 0 } ready => new(Format(Texts.Get("update", isChinese), Offline.Megabytes(ready.NewerBytes)), true),
         OfflineState.Ready => new(null, false),
         OfflineState.Failed => new(Texts.Get("failed", isChinese), true),

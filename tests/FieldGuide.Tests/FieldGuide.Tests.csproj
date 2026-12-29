@@ -14,7 +14,11 @@
   <!-- The pure core is compiled straight in, with the Toolkit's plain helper it uses, so the tests need none of the game or BepInEx assemblies. -->
   <ItemGroup>
     <Compile Include="..\..\src\FieldGuide\Core\*.cs" Link="Core\%(Filename)%(Extension)" />
-    <Compile Include="..\..\src\FieldGuide\Adapters\SiteSwap.cs" Link="Adapters\SiteSwap.cs" />
+    <Compile Include="..\..\src\FieldGuide\Adapters\FolderFiles.cs" Link="Adapters\FolderFiles.cs" />
+    <Compile Include="..\..\src\FieldGuide\Adapters\OfflineCopy.cs" Link="Adapters\OfflineCopy.cs" />
+    <Compile Include="..\..\src\FieldGuide\Adapters\PartDownloader.cs" Link="Adapters\PartDownloader.cs" />
+    <Compile Include="..\..\src\FieldGuide\Adapters\PartsFiles.cs" Link="Adapters\PartsFiles.cs" />
+    <Compile Include="..\..\src\FieldGuide\Adapters\PartsFolder.cs" Link="Adapters\PartsFolder.cs" />
     <Compile Include="$(ToolkitSrc)\Core\JsText.cs" Link="Toolkit\JsText.cs" />
     <Compile Include="$(ToolkitSrc)\Core\Phrase.cs" Link="Toolkit\Phrase.cs" />
     <Compile Include="$(ToolkitSrc)\Core\TextsCheck.cs" Link="Toolkit\TextsCheck.cs" />

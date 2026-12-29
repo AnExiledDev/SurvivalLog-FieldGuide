@@ -10,19 +10,19 @@ namespace FieldGuide.Adapters;
 
 /// <summary>
 /// Serves the offline copy to the game's web view on 127.0.0.1, on a port the system picks, so the site's pages, search
-/// and links work as they do online. Only this machine can reach it, and only files inside the site folder are served.
+/// and links work as they do online. Only this machine can reach it, and only the site's files are served.
 /// </summary>
 internal sealed class LocalServer
 {
     private const int MaxHeaderLines = 100;
 
-    private readonly string _root;
+    private readonly Func<ISiteFiles?> _files;
     private readonly Action<string> _log;
     private TcpListener? _listener;
 
-    public LocalServer(string root, Action<string> log)
+    public LocalServer(Func<ISiteFiles?> files, Action<string> log)
     {
-        _root = Path.GetFullPath(root);
+        _files = files;
         _log = log;
     }
 
@@ -100,13 +100,20 @@ internal sealed class LocalServer
             return;
         }
 
-        switch (SitePath.Resolve(request.Target, IsSiteFile))
+        if (_files() is not { } files)
+        {
+            Reply(stream, 404, request.IsHead);
+
+            return;
+        }
+
+        switch (SitePath.Resolve(request.Target, files.Has))
         {
             case SiteFile.Found found:
-                SendFile(stream, 200, FullPath(found.RelativePath), request.IsHead);
+                SendFile(stream, 200, found.RelativePath, files.Read(found.RelativePath), request.IsHead);
                 break;
-            case SiteFile.NotFound when IsSiteFile("404.html"):
-                SendFile(stream, 404, FullPath("404.html"), request.IsHead);
+            case SiteFile.NotFound when files.Has("404.html"):
+                SendFile(stream, 404, "404.html", files.Read("404.html"), request.IsHead);
                 break;
             case SiteFile.NotFound:
                 Reply(stream, 404, request.IsHead);
@@ -117,22 +124,11 @@ internal sealed class LocalServer
         }
     }
 
-    private bool IsSiteFile(string relativePath)
+    private static void SendFile(Stream stream, int status, string path, byte[] body, bool isHead)
     {
-        var path = FullPath(relativePath);
+        Write(stream, HttpBits.Head(status, HttpBits.ContentType(path), body.Length));
 
-        return path.StartsWith(_root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) && File.Exists(path);
-    }
-
-    private string FullPath(string relativePath) => Path.GetFullPath(Path.Combine(_root, relativePath));
-
-    private static void SendFile(Stream stream, int status, string path, bool isHead)
-    {
-        using var file = File.OpenRead(path);
-
-        Write(stream, HttpBits.Head(status, HttpBits.ContentType(path), file.Length));
-
-        if (!isHead) file.CopyTo(stream);
+        if (!isHead) stream.Write(body, 0, body.Length);
     }
 
     private static void Reply(Stream stream, int status, bool isHead)

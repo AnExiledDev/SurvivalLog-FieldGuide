@@ -170,40 +170,63 @@ public class OfflineTests
         Assert.Equal(expected, Offline.BaseFor(source, localBase, GuideView.OnlineBase));
     }
 
-    [Fact]
-    public void The_site_bundle_file_is_read()
-    {
-        const string json = "{\"version\":\"2026-10-22-5be686ac3b80\",\"bytes\":149926714,\"sha256\":\"5be686ac3b80d9b832691092d854031058d995cf7efb6270310f8e6aef95a5a9\"}";
+    private const string Sha = "5be686ac3b80d9b832691092d854031058d995cf7efb6270310f8e6aef95a5a9";
+    private const string Piece = "{\"name\":\"en-items\",\"file\":\"0123456789abcdef-5be686ac3b80d9b8.bin\",\"bytes\":2450000,\"unpacked\":9000000,\"sha256\":\"" + Sha + "\"}";
 
-        Assert.True(BundleInfo.TryParse(json, out var info));
-        Assert.Equal(new BundleInfo("2026-10-22-5be686ac3b80", 149926714, "5be686ac3b80d9b832691092d854031058d995cf7efb6270310f8e6aef95a5a9"), info);
-    }
-
-    [Theory]
-    [InlineData(null)]
-    [InlineData("<html>Bad gateway</html>")]
-    [InlineData("{\"version\":\"v\",\"bytes\":10,\"sha256\":\"short\"}")]
-    public void A_bundle_file_without_a_checksum_is_not_trusted(string? json)
-    {
-        Assert.False(BundleInfo.TryParse(json, out _));
-    }
+    private static string List(string piece) => "{\"format\":1,\"version\":\"2026-12-29-5be686ac3b80\",\"bytes\":2450000,\"parts\":[" + piece + "]}";
 
     [Fact]
-    public void A_copy_older_than_the_site_offers_an_update_and_a_current_one_does_not()
+    public void The_sites_list_of_pieces_is_read()
     {
-        var site = new BundleInfo("v2", 150_000_000, new string('a', 64));
+        var site = SiteParts.Parse(List(Piece));
 
-        Assert.Equal(new OfflineState.Ready("v1", 150_000_000), new OfflineState.Ready("v1", 0).WithSiteBundle(site));
-        Assert.Equal(new OfflineState.Ready("v2", 0), new OfflineState.Ready("v2", 0).WithSiteBundle(site));
-        Assert.Equal(new OfflineState.Missing(150_000_000), new OfflineState.Missing(0).WithSiteBundle(site));
-        Assert.Equal(new OfflineState.Downloading(40, false), new OfflineState.Downloading(40, false).WithSiteBundle(site));
+        Assert.Equal("2026-12-29-5be686ac3b80", site!.Version);
+        Assert.Equal(new SitePart("0123456789abcdef-5be686ac3b80d9b8.bin", 2_450_000, Sha), Assert.Single(site.Parts));
+    }
+
+    /// <summary>Half a list would install a copy with pages missing, and a name from it becomes a file on the player's disk.</summary>
+    [Fact]
+    public void A_list_with_anything_unreadable_in_it_is_not_used()
+    {
+        Assert.Null(SiteParts.Parse(null));
+        Assert.Null(SiteParts.Parse("<html>Bad gateway</html>"));
+        Assert.Null(SiteParts.Parse(List("")));
+        Assert.Null(SiteParts.Parse(List(Piece + "," + Piece.Replace(Sha, "short"))));
+        Assert.Null(SiteParts.Parse(List(Piece.Replace("0123456789abcdef-", "../../plugins/"))));
+        Assert.Null(SiteParts.Parse(List(Piece).Replace("\"format\":1", "\"format\":2")));
+    }
+
+    [Fact]
+    public void A_copy_the_site_has_changed_since_offers_an_update_and_a_current_one_does_not()
+    {
+        Assert.Equal(new OfflineState.Ready("v1", 13_600_000), new OfflineState.Ready("v1", 0).WithSite(13_600_000, isCurrent: false));
+        Assert.Equal(new OfflineState.Ready("v2", 0), new OfflineState.Ready("v2", 0).WithSite(0, isCurrent: true));
+        Assert.Equal(new OfflineState.Missing(85_000_000), new OfflineState.Missing(0).WithSite(85_000_000, isCurrent: false));
+        Assert.Equal(new OfflineState.Downloading(40, 100, false), new OfflineState.Downloading(40, 100, false).WithSite(9, isCurrent: false));
+    }
+
+    /// <summary>When the new pieces are already here from a download that stopped at the end, the button must still show.</summary>
+    [Fact]
+    public void An_update_with_nothing_left_to_download_is_still_offered()
+    {
+        Assert.True(GuideView.Button(new OfflineState.Ready("v1", 0).WithSite(0, isCurrent: false), false).CanDownload);
+    }
+
+    [Fact]
+    public void A_new_date_with_the_same_pieces_is_the_same_copy()
+    {
+        var site = SiteParts.Parse(List(Piece))!;
+
+        Assert.True(site.IsMadeOf(new[] { "0123456789abcdef-5be686ac3b80d9b8.bin" }));
+        Assert.False(site.IsMadeOf(new[] { "0123456789abcdef-0000000000000000.bin" }));
+        Assert.False(site.IsMadeOf(new[] { "0123456789abcdef-5be686ac3b80d9b8.bin", "0123456789abcdef-0000000000000000.bin" }));
     }
 
     [Fact]
     public void An_update_download_keeps_the_old_copy_in_use_and_a_first_download_has_none_yet()
     {
-        Assert.True(new OfflineState.Downloading(50, KeptCopy: true).HasCopy);
-        Assert.False(new OfflineState.Downloading(50, KeptCopy: false).HasCopy);
+        Assert.True(new OfflineState.Downloading(50, 100, KeptCopy: true).HasCopy);
+        Assert.False(new OfflineState.Downloading(50, 100, KeptCopy: false).HasCopy);
     }
 
     [Fact]
@@ -211,16 +234,6 @@ public class OfflineTests
     {
         Assert.True(new OfflineState.Failed("hash mismatch", KeptCopy: true).HasCopy);
         Assert.False(new OfflineState.Failed("no network", KeptCopy: false).HasCopy);
-    }
-
-    [Fact]
-    public void The_bundle_is_asked_for_by_its_checksum_so_a_cached_older_zip_is_never_served()
-    {
-        var older = new BundleInfo("v1", 1, new string('a', 64));
-        var newer = new BundleInfo("v2", 1, new string('b', 64));
-
-        Assert.NotEqual(Offline.BundleAddress(GuideView.OnlineBase, older), Offline.BundleAddress(GuideView.OnlineBase, newer));
-        Assert.StartsWith(GuideView.OnlineBase + "/offline/field-guide-site.zip?", Offline.BundleAddress(GuideView.OnlineBase, newer));
     }
 
     [Fact]
@@ -244,7 +257,7 @@ public class GuideViewTests
     [Fact]
     public void A_download_in_progress_cannot_be_started_again()
     {
-        Assert.Equal(new OfflineButton("Downloading 40%", false), GuideView.Button(new OfflineState.Downloading(40, false), false));
+        Assert.Equal(new OfflineButton("Downloading 40% (34 / 85 MB)", false), GuideView.Button(new OfflineState.Downloading(34_000_000, 85_000_000, false), false));
     }
 
     [Fact]
@@ -269,7 +282,7 @@ public class GuideViewTests
     [Fact]
     public void The_button_follows_the_game_language()
     {
-        Assert.Equal("下载中 40%", GuideView.Button(new OfflineState.Downloading(40, false), true).Label);
+        Assert.Equal("\u4e0b\u8f7d\u4e2d 40%\uff0834 / 85 MB\uff09", GuideView.Button(new OfflineState.Downloading(34_000_000, 85_000_000, false), true).Label);
     }
 
     [Fact]

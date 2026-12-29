@@ -649,7 +649,7 @@ public class PageScriptTests
     [Fact]
     public void A_download_in_progress_cannot_be_started_twice()
     {
-        var page = Ready(null, new OfflineState.Downloading(30, false));
+        var page = Ready(null, new OfflineState.Downloading(30, 100, false));
 
         page.Toggle();
         page.Click("guideWindow().querySelector('.fg-bar').querySelector('.fg-get')");

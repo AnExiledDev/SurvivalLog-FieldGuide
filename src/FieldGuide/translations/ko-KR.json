@@ -56,9 +56,9 @@
       "text": "오프라인용 다운로드"
     },
     "FieldGuide.Texts.Words.downloading": {
-      "en": "Downloading {0}%",
-      "zh": "下载中 {0}%",
-      "text": "다운로드 중 {0}%"
+      "en": "Downloading {0}% ({1})",
+      "zh": "下载中 {0}%（{1}）",
+      "text": "다운로드 중 {0}% ({1})"
     },
     "FieldGuide.Texts.Words.update": {
       "en": "Update offline copy ({0})",

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0
+
+- Made for Survival Log 1.3.25706.
+- The offline copy is a much smaller download: about 85 MB. It was 245 MB.
+- Updating the offline copy only downloads the parts that changed. Your next update downloads everything one last time.
+- A download that loses its connection carries on from where it stopped. If you close the game, press the button again next time and it continues.
+- The download button shows how many MB are done.
+- The offline copy takes far fewer files on your PC: about 100, down from more than 60,000.
+
 ## 0.4.0
 
 - Made for Survival Log 1.3.25706.

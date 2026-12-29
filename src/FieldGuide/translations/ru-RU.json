@@ -56,9 +56,9 @@
       "text": "Скачать для офлайна"
     },
     "FieldGuide.Texts.Words.downloading": {
-      "en": "Downloading {0}%",
-      "zh": "下载中 {0}%",
-      "text": "Скачивание: {0}%"
+      "en": "Downloading {0}% ({1})",
+      "zh": "下载中 {0}%（{1}）",
+      "text": "Скачивание: {0}% ({1})"
     },
     "FieldGuide.Texts.Words.update": {
       "en": "Update offline copy ({0})",

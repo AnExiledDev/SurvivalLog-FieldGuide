@@ -9,7 +9,7 @@ A BepInEx mod for Survival Log. Read the [Survival Log Database](https://sldb.co
 - **UI size:** Exiled's Toolkit's UI size setting (`UiScale`) makes everything in the window bigger or smaller, and the window keeps the place and size you gave it. The book button and the phone app stay at the game's size. To size this mod on its own, set Field Guide's `UiScale` under Interface. At 0, the default, it follows the Toolkit.
 - **Book button on the HUD:** a book button in the bottom-left tool column opens and closes the window.
 - **Phone app:** the phone's home screen gets a Field Guide app that shows the site's phone layout. Its top bar minimizes it (it opens again on the same page), moves the page to the large window, or closes it. `Back` closes it too.
-- **Offline copy:** the title bar offers `Download for offline` (about 150 MB). Once downloaded, the guide reads the copy on your PC, no internet needed, and offers an update when the site has a newer one.
+- **Offline copy:** the title bar offers `Download for offline` (about 85 MB). Once downloaded, the guide reads the copy on your PC, no internet needed. When the site changes it offers an update, which only downloads the parts that changed.
 - **Follows the game's language:** English, Chinese, Korean, Japanese, Russian or French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
 
 While the pointer is over the window or the phone app is open, typing goes to the guide (for the site's search) and the game's hotkeys wait.
@@ -39,7 +39,7 @@ See [CONFIG.md](CONFIG.md).
 
 ## Troubleshooting
 
-The mod writes `BepInEx\field-guide.log`. A working install logs `===== Field Guide 0.4.0 started` when the game starts. If the book button never shows, check that line and look for errors in `BepInEx\LogOutput.log`. If a download fails, both logs say why. Press the button again to retry.
+The mod writes `BepInEx\field-guide.log`. A working install logs `===== Field Guide 0.5.0 started` when the game starts. If the book button never shows, check that line and look for errors in `BepInEx\LogOutput.log`. If a download fails, both logs say why. Press the button again and it carries on from where it stopped.
 
 ## Feedback
 
