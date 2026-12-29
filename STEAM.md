@@ -29,7 +29,6 @@ Stop alt-tabbing to look things up. Field Guide puts the [url=https://sldb.core-
 [*][b]Search works:[/b] while the pointer is over the window, typing goes to the site's search and the game's hotkeys wait.[/*]
 [*][b]Six languages:[/b] English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in Exiled's Toolkit's Language setting.[/*]
 [/list]
-Works in English and Chinese.
 
 [h2]What it touches[/h2]
 [list]
@@ -68,7 +67,6 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\field-guide.log.
 [*][b]可以搜索：[/b]指针在窗口上时，键盘输入进入网站的搜索框，游戏快捷键暂停响应。[/*]
 [*][b]六种语言：[/b]英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Exiled's Toolkit 的「Language」设置中选择。[/*]
 [/list]
-支持英文和中文。
 
 [h2]会用到什么[/h2]
 [list]
