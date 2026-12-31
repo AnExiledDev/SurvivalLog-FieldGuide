@@ -1,5 +1,5 @@
 Name: Field Guide
-Summary: The Survival Log Database inside the game. Hover an item, a map location or a Codex entry and press / to open its page in a window you can drag anywhere and resize from any edge. A HUD button opens it too, and the phone gets a Field Guide app. Download the whole site once to read it offline. Six languages.
+Summary: The Survival Log Database inside the game. Hover an item, a map location or a Codex entry and press / to open its page in a window you can drag anywhere and resize from any edge. A HUD button opens it too, and the phone gets a Field Guide app. Download the whole site once to read it offline. Seven languages.
 
 Description (BBCode):
 [center][img]https://sldb.core-directive.com/media/save/1-save-safe.png[/img][/center]
@@ -24,7 +24,7 @@ Stop alt-tabbing to look things up. Field Guide puts the [url=https://sldb.core-
 [*][b]/[/b]: open the page for what the pointer is over, or open and close the window over anything else. Change it in the config.[/*]
 [/list]
 
-Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
+Works in English, Chinese, Korean, Japanese, Russian, French and Spanish. Korean, Japanese, Russian, French and Spanish are machine translations and need Exiled's Toolkit 0.47.0 or later (0.53.1 for Spanish). The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
 
 [size=5]Known issues[/size]
 [list]
@@ -87,7 +87,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-FieldGuid
 [*][b]/[/b]：打开指针所指之物的页面；未指向任何物品时打开或关闭窗口。可在配置中修改。[/*]
 [/list]
 
-支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
+支持英文、中文、韩文、日文、俄文、法文和西班牙文。韩文、日文、俄文、法文和西班牙文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本（西班牙文需要 0.53.1）。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
 
 [size=5]已知问题[/size]
 [list]
